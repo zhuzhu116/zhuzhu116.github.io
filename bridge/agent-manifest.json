@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "blackstone_power"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

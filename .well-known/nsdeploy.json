@@ -1,0 +1,18 @@
+{
+  "exports": [
+    {
+      "aliases": [
+        "blackstone_power",
+        "blackstone_assistant"
+      ],
+      "front_man": "blackstone_assistant",
+      "network": "blackstone_power",
+      "url": "blackstone_power"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  },
+  "protocol": "nsdeploy-link/v1"
+}

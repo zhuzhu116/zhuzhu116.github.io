@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Blackstone Ridge Power Station: a fictional 2 x 600 MW coal-fired plant demo with a live dashboard, load-dispatch planning and an operations assistant. All data is fictional demo data.">
+    <title>Blackstone Ridge Power Station · Fictional Demo</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="script.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="#">Blackstone Ridge <span>Power Station</span></a>
+      <nav aria-label="Main navigation"><a href="#dashboard">Dashboard</a><a href="#dispatch">Dispatch</a><a href="#assistant">Ask the assistant</a></nav>
+    </header>
+    <main>
+      <section class="intro" aria-labelledby="welcome">
+        <p class="eyebrow">2 × 600 MW · Supercritical coal-fired · Fictional demo</p>
+        <h1 id="welcome">Blackstone Ridge<br>Power Station</h1>
+        <p id="about-note">A fictional 2 × 600 MW supercritical coal-fired power station. Two units, one dashboard, and an assistant that explains the numbers and plans the load dispatch. Nothing here controls a real plant.</p>
+        <p id="demo-note" class="demo-note">Fictional demo data — every number on this page is invented for demonstration. No real plant data is used, and no real equipment is controlled.</p>
+      </section>
+
+      <section id="dashboard" aria-labelledby="dashboard-heading">
+        <h2 id="dashboard-heading">Live dashboard (demo)</h2>
+        <p class="section-note">Demo telemetry, drifting slowly around each unit's base load. Values refresh every few seconds.</p>
+        <div class="units-layout">
+          <article class="unit-card" aria-labelledby="unit-1-heading">
+            <h3 id="unit-1-heading">Unit 1 · 600 MW · 2018</h3>
+            <dl>
+              <div><dt>Load</dt><dd id="unit-1-load">—</dd></div>
+              <div><dt>Coal consumption</dt><dd id="unit-1-coal">—</dd></div>
+              <div><dt>Net efficiency</dt><dd id="unit-1-eff">—</dd></div>
+              <div><dt>CO2</dt><dd id="unit-1-co2">—</dd></div>
+            </dl>
+            <p id="unit-1-emissions" class="emissions">—</p>
+          </article>
+          <article class="unit-card" aria-labelledby="unit-2-heading">
+            <h3 id="unit-2-heading">Unit 2 · 600 MW · 2020</h3>
+            <dl>
+              <div><dt>Load</dt><dd id="unit-2-load">—</dd></div>
+              <div><dt>Coal consumption</dt><dd id="unit-2-coal">—</dd></div>
+              <div><dt>Net efficiency</dt><dd id="unit-2-eff">—</dd></div>
+              <div><dt>CO2</dt><dd id="unit-2-co2">—</dd></div>
+            </dl>
+            <p id="unit-2-emissions" class="emissions">—</p>
+          </article>
+        </div>
+        <div class="totals" aria-label="Plant totals">
+          <p>Plant total <strong id="total-load">—</strong></p>
+          <p>Average coal <strong id="total-coal">—</strong></p>
+          <p>Average efficiency <strong id="total-eff">—</strong></p>
+          <p>Total CO2 <strong id="total-co2">—</strong></p>
+        </div>
+      </section>
+
+      <section id="dispatch" aria-labelledby="dispatch-heading">
+        <h2 id="dispatch-heading">Load dispatch planning</h2>
+        <p id="limits-note" class="section-note">Each unit runs between 300 and 600 MW. The plant total stays between 600 and 1200 MW. The recommended split is the one that burns the least standard coal for the target load. Saving a plan only stores a demo record in this tab.</p>
+
+        <form id="target-form">
+          <label for="target-load">Total target load (MW)</label>
+          <input id="target-load" name="targetLoad" type="number" min="600" max="1200" step="1" value="1020" required>
+          <button id="apply-target" type="submit">Apply recommended split</button>
+        </form>
+
+        <form id="units-form">
+          <label for="unit-1-set">Unit 1 load (MW)</label>
+          <input id="unit-1-set" name="unit1MW" type="number" min="300" max="600" step="1" value="540" required>
+          <label for="unit-2-set">Unit 2 load (MW)</label>
+          <input id="unit-2-set" name="unit2MW" type="number" min="300" max="600" step="1" value="480" required>
+          <button id="apply-units" type="submit">Set both units</button>
+        </form>
+
+        <div class="scenario" aria-labelledby="scenario-heading">
+          <h3 id="scenario-heading">Current dispatch scenario</h3>
+          <dl>
+            <div><dt>Total target</dt><dd id="scenario-target">—</dd></div>
+            <div><dt>Unit 1</dt><dd id="scenario-unit1">—</dd></div>
+            <div><dt>Unit 2</dt><dd id="scenario-unit2">—</dd></div>
+            <div><dt>Scenario version</dt><dd id="scenario-version">—</dd></div>
+            <div><dt>Expected coal</dt><dd id="scenario-coal">—</dd></div>
+            <div><dt>Expected efficiency</dt><dd id="scenario-eff">—</dd></div>
+            <div><dt>Expected CO2</dt><dd id="scenario-co2">—</dd></div>
+          </dl>
+          <p id="scenario-note">—</p>
+        </div>
+
+        <p id="dispatch-status" role="status"></p>
+
+        <form id="save-form">
+          <button id="save-plan" type="submit">Save this dispatch plan</button>
+        </form>
+
+        <section id="saved-plan" class="saved-plan" aria-labelledby="saved-plan-heading" tabindex="-1" hidden>
+          <h3 id="saved-plan-heading">Demo dispatch plan saved</h3>
+          <p id="saved-plan-summary"></p>
+          <p>This record lives only in this tab. Refreshing the page clears it.</p>
+        </section>
+      </section>
+
+      <section id="visit" class="visit" aria-labelledby="visit-heading">
+        <h2 id="visit-heading">About this demo</h2>
+        <p id="contact-note">Demo contact: the operations desk is fictional. Reach the demo team at <a href="mailto:demo@example.invalid">demo@example.invalid</a>. This site controls no real plant and takes no real dispatch orders.</p>
+      </section>
+
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask Blackstone Ridge</h2>
+        <p>Ask about the units, coal consumption, efficiency and emissions, or let the assistant plan the load dispatch and save a demo dispatch plan for you.</p>
+        <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-tools">
+            <div data-ns-slot="agents"></div>
+            <details class="assistant-settings">
+              <summary>⚙ AI model settings</summary>
+              <div data-ns-slot="settings"></div>
+            </details>
+          </div>
+          <div data-ns-slot="chat"></div>
+        </div>
+      </section>
+    </main>
+    <footer>Blackstone Ridge Power Station · Fictional demo for the Open Agentic Web · All data on this page is invented demo data.</footer>
+  </body>
+</html>
